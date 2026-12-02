@@ -1,0 +1,2117 @@
+* {
+  margin: 0;
+  padding: 0;
+  outline: 0;
+  scroll-behavior: smooth;
+  box-sizing: border-box;
+}
+
+// var تعريف المتغيرات
+$tran : all 0.5s ease-in-out;
+// المتغيرات لسهولة التعديل
+$gray-text: #989797;
+$quote-color: #112d4e;
+$bg-color: #f8f9fa;
+$card-bg: #ffffff;
+$shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+
+
+body,
+html {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+// Start Header
+header {
+  padding: 3% 5% 2% 5%;
+  background-color: #f9f7f7;
+
+  .header_sec {
+    display: flex;
+    justify-content: space-between;
+
+    .logo {
+      width: 199px;
+      height: 51px;
+      background-size: cover !important;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    #lis_nav {
+      list-style-type: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 50px;
+
+      >li {
+        &:nth-child(2) {
+          position: relative;
+
+          .ico_one {
+            transition: $tran ;
+          }
+
+          .list_bot {
+            background-color: #f3f2f2;
+            position: absolute;
+            top: 25px;
+            z-index: 999;
+            opacity: 0; // شفاف تماماً
+            visibility: hidden; // مخفي عن الشاشة والقارئات (Screen Readers)
+            pointer-events: none; // يمنع أي نقرة ماوس تعدي من خلاله وهو مخفي
+            transform: translateY(10px); // حركة اختيارية لزيادة جمالية الـ transition
+            transition: $tran;
+            width: 150px;
+
+            .lFN {
+              padding: 10px 0px 0px 0px;
+              list-style-type: none;
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              align-items: center;
+              gap: 5px;
+
+              li {
+                a {
+                  background-color: #b3b0b0;
+                  border-radius: 5px;
+                  padding: 6px 10px;
+                  color: #666;
+                  font-size: 16px;
+
+                  &:hover {
+                    color: #3f72af;
+                  }
+
+                  &:active {
+                    background-color: #9999;
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        &:nth-child(2):hover .ico_one {
+          transform: rotate(180deg);
+          color: #3f72af;
+        }
+
+        &:nth-child(2):hover .list_bot {
+          border-radius: 7px;
+          opacity: 1; // يظهر
+          visibility: visible; // يصبح مرئي
+          pointer-events: auto; // يرجع يستقبل نقرات الماوس
+          transform: translateY(0);
+        }
+
+        &:nth-child(3) {
+          a {
+            color: #3f72af;
+            padding: 15px 20px;
+            border: 1.2px solid #666;
+            border-radius: 10px;
+
+            &:hover {
+              color: #666;
+              border-color: #3f72af;
+            }
+          }
+        }
+
+        a {
+          color: #666;
+          transition: $tran;
+
+          &:hover {
+            color: #3f72af;
+          }
+        }
+
+      }
+    }
+  }
+
+  @media (min-width:320px) and (max-width:767px) {
+    .header_sec {
+      flex-direction: column;
+      gap: 40px;
+
+      #lis_nav {
+        gap: 20px;
+
+        >li {
+          &:nth-child(3) {
+            a {
+              color: #3f72af;
+              padding: 6px 10px;
+              border: 1.2px solid #666;
+              border-radius: 5px;
+
+              &:hover {
+                color: #666;
+                border-color: #3f72af;
+              }
+            }
+          }
+        }
+      }
+    }
+
+  }
+}
+
+// End Header
+// Start Welcome_section
+.wel_sec {
+  background-color: #f9f7f7;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+
+  .wel_secp1 {
+    flex: 1;
+    padding: 75px 11% 0px 4%;
+
+    h1 {
+      font-size: 50px;
+      color: #000;
+    }
+
+    p {
+      font-size: 21px;
+      font-weight: bold;
+      color: #000;
+      padding: 30px 0px;
+    }
+
+    form {
+      .one {
+        margin-top: 50px;
+
+        input {
+          width: 100%;
+          padding: 10px 15px;
+          border-radius: 30px;
+          background-color: #dbe2ef;
+          border: none;
+          transition: $tran;
+
+          &:hover {
+            background-color: #c9ccd3;
+          }
+
+          &:focus {
+            padding: 15px 20px;
+            background-color: #c9ccd3;
+          }
+        }
+      }
+
+      .tow {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 50px;
+
+        input {
+          width: 46%;
+          padding: 10px 15px;
+          border-radius: 30px;
+          background-color: #dbe2ef;
+          border: none;
+          transition: $tran;
+
+          &:hover {
+            background-color: #c9ccd3;
+          }
+
+          &:focus {
+            padding: 15px 20px;
+            background-color: #c9ccd3;
+          }
+        }
+
+        button {
+          padding: 10px 15px;
+          border-radius: 30px;
+          background-color: #3f72af;
+          border: 1px solid #3f72af;
+          color: #fff;
+          border: none;
+          width: 40%;
+          transition: $tran;
+
+          &:hover {
+            background-color: #dbe2ef;
+            color: #3f72af;
+          }
+        }
+      }
+    }
+  }
+
+  .wel_secp2 {
+    flex: 1;
+
+    img {
+      object-fit: cover !important;
+    }
+  }
+}
+
+@media (max-width:1200PX) {
+  .wel_sec {
+    flex-direction: column-reverse;
+
+    .wel_secp1 {
+      text-align: center;
+      flex: 1;
+      padding: 55px 5% 25px 3%;
+
+      h1 {
+        font-size: 40px;
+      }
+    }
+
+    .wel_secp2 {
+      img {
+        width: 100%;
+      }
+    }
+  }
+
+}
+
+// End Welcome_section
+// Start Features_section
+.Features_sec {
+  padding: 50px 40px 100px 40px;
+
+  .headingF {
+    padding-bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    h1 {
+      display: inline-block;
+      font-size: 36px;
+      color: #112d4e;
+      cursor: pointer;
+
+      &:hover .line {
+        width: 100%;
+        background-color: #112d4e;
+      }
+
+      .line {
+        margin: auto;
+        display: block;
+        background-color: #3f72af;
+        height: 2px;
+        width: 40%;
+        transition: $tran;
+      }
+    }
+
+    p {
+      font-size: 16px;
+      color: #4d4d4d;
+    }
+  }
+
+  .contF {
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0px 0px 30px 3px rgba(174, 175, 175, 0.4);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 54px;
+
+    .list1 {
+      text-align: center;
+
+      a {
+        img {
+          width: 69px;
+          height: 72px;
+          object-fit: cover !important;
+        }
+      }
+
+      h2 {
+        padding: 36px 0px 20px 0px;
+        margin: 0;
+        font-size: 28px;
+      }
+
+      p {
+        font-size: 15px;
+
+      }
+    }
+  }
+}
+
+@media (min-width:320px) and (max-width:767px) {
+  .Features_sec {
+    padding: 40px 30px 70px 30px;
+
+    .contF {
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 40px;
+
+      .list1 {
+        text-align: center;
+        width: 100%;
+      }
+
+    }
+  }
+}
+
+@media (min-width:768px) and (max-width:899px) {
+  .Features_sec {
+    padding: 40px 30px 70px 30px;
+
+    .contF {
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 40px;
+
+      .list1 {
+        text-align: center;
+        width: 45%;
+
+        &:nth-child(3) {
+          width: 100%;
+        }
+      }
+    }
+  }
+}
+
+// End Features_section
+// Start Work_section
+.Work_sec {
+  background-color: #f9f7f7;
+  padding: 70px 117px 65px 54px;
+
+  .headingW {
+    padding-bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    h1 {
+      display: inline-block;
+      font-size: 36px;
+      color: #112d4e;
+      cursor: pointer;
+
+      &:hover .line {
+        width: 100%;
+        background-color: #112d4e;
+      }
+
+      .line {
+        margin: auto;
+        display: block;
+        background-color: #3f72af;
+        height: 2px;
+        width: 40%;
+        transition: $tran;
+      }
+    }
+
+    p {
+      font-size: 16px;
+      color: #4d4d4d;
+    }
+  }
+
+  .contW {
+    ul {
+      list-style-type: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+
+      li {
+        a {
+          text-decoration: none;
+
+          div {
+            h6 {
+              font-size: 30px;
+              color: #000;
+            }
+
+            p {
+              font-size: 18px;
+              color: #000;
+              width: 350px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (min-width:320px) and (max-width:767px) {
+  .Work_sec {
+    padding: 55px 75px 34px 32px;
+
+    .contW {
+      ul {
+        flex-direction: column;
+
+        li {
+          a {
+            text-decoration: none;
+
+            div {
+              text-align: center;
+
+              p {
+                font-size: 18px;
+                color: #000;
+                width: auto;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width:1199PX) {
+  .Work_sec {
+    padding: 55px 75px 34px 32px;
+
+    .contW {
+      ul {
+        li {
+          a {
+            text-decoration: none;
+
+            div {
+              p {
+                font-size: 18px;
+                color: #000;
+                width: auto;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// End Work_section
+// Start Call_section
+.call_sec {
+  padding: 100px 263px;
+  transition: $tran;
+
+  .bg_img {
+    margin: auto;
+    background-size: cover !important;
+    padding: 71px 111px;
+    transition: $tran;
+
+    .content {
+      text-align: center;
+
+      h1 {
+        font-size: 48px;
+        color: #fff;
+      }
+
+      p {
+        transition: $tran;
+        padding: 38px 0px 50px 0px;
+        font-size: 18px;
+        color: #fff;
+      }
+
+      a {
+        padding: 17px 57px;
+        font-size: 16px;
+        color: #fff;
+        background-color: #112d4e;
+        border-radius: 30px;
+        transition: $tran;
+
+        &:hover {
+          background-color: #fff;
+          color: #112d4e;
+        }
+      }
+    }
+  }
+}
+
+@media (min-width:320px) and (max-width:767px) {
+  .call_sec {
+    padding: 0 !important;
+    margin-bottom: 15px;
+
+    .bg_img {
+      padding: 10% 5%;
+      margin: auto;
+
+      .content {
+        text-align: center;
+
+        h1 {
+          font-size: 28px;
+          padding: 0;
+        }
+
+        p {
+          font-size: 15px;
+          padding: 0px 0px 30px 0px;
+        }
+
+        a {
+          padding: 17px 57px;
+        }
+
+      }
+    }
+  }
+}
+
+@media (min-width:768px) and (max-width:1200px) {
+  .call_sec {
+    padding: 5% !important;
+    margin: 0px 10px 15px 0px !important;
+  }
+}
+
+// End Call_section
+// Start Form_section
+.Form_sec {
+  background-position: center;
+  background-size: cover !important;
+  background-repeat: no-repeat;
+
+  form {
+    padding: 50px 40px;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+
+    .in1 {
+      h6 {
+        font-size: 18px;
+        color: #fff;
+      }
+
+      input,
+      select,
+      option {
+        width: 240px;
+        padding: 5px 40px;
+        border: none;
+        border-radius: 30px;
+        color: #666;
+      }
+    }
+
+    .in2 {
+      padding-bottom: 15px;
+
+      button {
+        width: 240px;
+        padding: 10px 40px;
+        border-radius: 30px;
+        background-color: #3f72af;
+        color: #fff;
+        border: 1px solid #fff;
+        transition: $tran;
+
+        &:hover {
+          background-color: #fff;
+          color: #3f72af;
+        }
+      }
+    }
+  }
+
+  @media (min-width:320px) and (max-width:830px) {
+    form {
+      flex-direction: column;
+      justify-content: center;
+
+      .in1 {
+        width: 100%;
+        margin: 10px 0px;
+
+        input,
+        select,
+        option {
+          width: 100%;
+        }
+      }
+
+    }
+  }
+}
+
+// End Form_section
+// Start Price_section
+.pric_sec {
+  padding: 105px 200px;
+
+  .headingP {
+    padding-bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    h1 {
+      display: inline-block;
+      font-size: 36px;
+      color: #112d4e;
+      cursor: pointer;
+
+      &:hover .line {
+        width: 100%;
+        background-color: #112d4e;
+      }
+
+      .line {
+        margin: auto;
+        display: block;
+        background-color: #3f72af;
+        height: 2px;
+        width: 40%;
+        transition: $tran;
+      }
+    }
+
+    p {
+      font-size: 16px;
+      color: #4d4d4d;
+    }
+  }
+
+  .allprices {
+    padding: 40px 0px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .sonprice {
+      text-align: center;
+      padding: 31px 0px 0px 0px;
+      border-radius: 15px;
+      box-shadow: 0px 0px 30px 3px rgba(174, 175, 175, 0.4);
+      position: relative;
+
+      h1 {
+        background-color: #3f72af;
+        padding: 10px 170px;
+        font-size: 28px;
+        color: #fff;
+      }
+
+      span {
+        display: inline-block;
+        padding: 47px 35px;
+        margin-bottom: 47px;
+        color: #3f72af;
+        font-size: 25px;
+        font-weight: bolder;
+        border-bottom: 2px dashed #3f72af;
+
+        sub {
+          padding: 5px;
+
+          a {
+            font-size: 42px;
+          }
+        }
+      }
+
+      ul {
+        list-style-type: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: start;
+        align-items: center;
+        gap: 30px;
+
+        li {
+          a {
+            color: #3f72af;
+            font-size: 15px;
+          }
+
+          &:nth-child(5) {
+            padding-bottom: 50px;
+          }
+        }
+      }
+
+      .bout {
+        font-size: 16px;
+        padding: 18px 75px;
+        border-radius: 30px;
+        color: #fff;
+        border: 1px solid #3f72af;
+        background-color: #3f72af;
+        transition: $tran;
+        position: absolute;
+        bottom: -30px;
+        left: 110px;
+        z-index: 99;
+
+        &:hover {
+          color: #3f72af;
+          background-color: #fff;
+        }
+      }
+
+    }
+
+    .sonprice2 {
+      h1 {
+        background-color: #112d4e !important;
+      }
+
+      span {
+        color: #112d4e !important;
+        border-bottom: 2px dashed #112d4e !important;
+
+        sub {
+          a {
+            color: #112d4e !important;
+          }
+        }
+      }
+
+      ul {
+        li {
+          a {
+            color: #112d4e !important;
+          }
+        }
+      }
+
+      .bout {
+        color: #fff;
+        border: 1px solid #112d4e;
+        background-color: #112d4e;
+
+        &:hover {
+          color: #112d4e;
+          background-color: #fff;
+        }
+      }
+
+    }
+  }
+}
+
+@media (min-width:320px) and (max-width:767px) {
+  .pric_sec {
+    padding: 35px 0px;
+
+    .allprices {
+      width: 100%;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 100px;
+
+      .sonprice {
+        h1 {
+          background-color: #3f72af;
+          padding: 10px 130px;
+          font-size: 28px;
+          color: #fff;
+        }
+
+        span {
+          padding: 37px 25px;
+          margin-bottom: 47px;
+          color: #3f72af;
+          font-size: 25px;
+
+          sub {
+            a {
+              font-size: 32px;
+            }
+          }
+        }
+
+        .bout {
+          padding: 18px 55px;
+          bottom: -30px;
+          left: 30%;
+          z-index: 99;
+        }
+      }
+    }
+  }
+
+}
+
+@media (min-width:768px) and (max-width:1270px) {
+  .pric_sec {
+    padding: 55px 0px;
+
+    .allprices {
+      padding: 0px 50px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 50px;
+
+      .sonprice {
+        h1 {
+          background-color: #3f72af;
+          padding: 10px 130px;
+          font-size: 28px;
+          color: #fff;
+        }
+
+        span {
+          padding: 37px 25px;
+          margin-bottom: 47px;
+          color: #3f72af;
+          font-size: 25px;
+
+          sub {
+            a {
+              font-size: 32px;
+            }
+          }
+        }
+
+        .bout {
+          padding: 18px 55px;
+          bottom: -30px;
+          left: 30%;
+          z-index: 99;
+        }
+      }
+    }
+  }
+
+}
+
+// End Price_section
+// Start OPaertmers_section
+.OPaertmers_sec {
+  padding: 0px 80px;
+
+  .headingOP {
+    padding-bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    h1 {
+      display: inline-block;
+      font-size: 36px;
+      color: #112d4e;
+      cursor: pointer;
+
+      &:hover .line {
+        width: 100%;
+        background-color: #112d4e;
+      }
+
+      .line {
+        margin: auto;
+        display: block;
+        background-color: #3f72af;
+        height: 2px;
+        width: 40%;
+        transition: $tran;
+      }
+    }
+
+    p {
+      font-size: 16px;
+      color: #4d4d4d;
+    }
+  }
+
+  ul {
+    list-style-type: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+
+    li {
+      margin: auto;
+
+      a {
+        img {
+          filter: invert(68%) sepia(0%) saturate(0%) hue-rotate(182deg) brightness(91%) contrast(89%);
+          padding: 1px;
+          transition: $tran;
+
+          &:hover {
+            transform: scale(1.1);
+
+          }
+        }
+      }
+    }
+  }
+}
+
+// End OPaertmers_section
+// Start cards_section
+.cards_sec {
+  .headingCS {
+    padding: 150px 0px 20px 0px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    h1 {
+      display: inline-block;
+      font-size: 36px;
+      color: #112d4e;
+      cursor: pointer;
+
+      &:hover .line {
+        width: 100%;
+        background-color: #112d4e;
+      }
+
+      .line {
+        margin: auto;
+        display: block;
+        background-color: #3f72af;
+        height: 2px;
+        width: 40%;
+        transition: $tran;
+        margin-top: 5px;
+      }
+    }
+
+    p {
+      font-size: 16px;
+      color: #4d4d4d;
+    }
+  }
+
+  .custom-carousel-section {
+
+    overflow: hidden; // لمنع أي خروج للعناصر عن الحاوية الكبيرة
+
+    .carousel-viewport {
+      width: 100%;
+      overflow-x: auto; // تفعيل السكرول الأفقي
+      cursor: grab;
+      padding-bottom: 30px; // مساحة عشان الـ Shadow ميبقاش مقصوص من تحت
+
+      // إخفاء الـ Scrollbar بشكل كامل لجعل التصميم نظيف
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+
+      &:active {
+        cursor: grabbing;
+      }
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 25px; // المسافة بين الكروت
+      padding: 20px 10vw; // الـ 10vw تضمن وجود مسافة بادئة تخلي الكروت الجانبية تظهر مقصوصة
+      width: max-content;
+    }
+
+    .testimonial-card {
+      // العرض هنا 35% يعني هيعرض كارتين كاملين ونصف كارت من كل جانب تقريباً
+      flex: 0 0 30vw;
+      background-color: $card-bg;
+      border-radius: 15px;
+      padding: 50px 30px;
+      box-shadow: $shadow;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      user-select: none; // يمنع تحديد النص أثناء السحب بالماوس
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: translateY(-5px);
+      }
+
+      .quote-mark {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 7rem;
+        color: $quote-color;
+        opacity: 0.4; // درجة شفافية قريبة جداً من الصورة
+        z-index: -1;
+
+        i {
+          display: block;
+        }
+      }
+
+      .quote-text {
+        color: #112d4e;
+        font-size: 16px;
+        line-height: 1.8;
+        margin-bottom: 30px;
+        font-weight: bold;
+      }
+
+      .author-name {
+        color: #333;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0;
+        letter-spacing: 0.5px;
+      }
+    }
+
+    // --- إعدادات التجاوب (Responsive) ---
+
+    // شاشات التابلت
+    @media (max-width: 1024px) {
+      .testimonial-card {
+        flex: 0 0 50vw; // عرض الكارت يزيد عشان يفضل فيه جزء مقصوص
+      }
+    }
+
+    // شاشات الموبايل
+    @media (max-width: 768px) {
+      .carousel-track {
+        padding: 20px 15vw; // زيادة الهامش الجانبي في الموبايل
+        gap: 15px;
+      }
+
+      .testimonial-card {
+        flex: 0 0 70vw; // كارت واحد في النص والاتنين اللي على الحرف باين طرفهم
+        padding: 40px 20px 20px;
+
+        .quote-text {
+          font-size: 14px;
+        }
+      }
+    }
+  }
+}
+
+// End cards_section
+// Start FAQ_section
+.FAQ {
+  padding: 0px 50px;
+  background-color: #f9f7f7;
+
+  .headingFAQ {
+    padding: 150px 0px 20px 0px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    h1 {
+      display: inline-block;
+      font-size: 36px;
+      color: #112d4e;
+      cursor: pointer;
+
+      &:hover .line {
+        width: 100%;
+        background-color: #112d4e;
+      }
+
+      .line {
+        margin: auto;
+        display: block;
+        background-color: #3f72af;
+        height: 2px;
+        width: 40%;
+        transition: $tran;
+        margin-top: 5px;
+      }
+    }
+
+    p {
+      font-size: 16px;
+      color: #4d4d4d;
+    }
+  }
+
+  .FAQcontent {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    padding-bottom: 35px;
+
+    .FAQcontentp {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      justify-content: center;
+      gap: 20px;
+
+      .content {
+        flex: 1;
+        color: #000;
+
+        h1 {
+          font-size: 20px;
+          padding-bottom: 20px;
+        }
+
+        p {
+          font-size: 15px;
+          font-weight: 400;
+        }
+      }
+    }
+  }
+  @media (min-width:320px) and (max-width:768px){
+    .FAQcontent {
+      flex-direction: column;
+    }
+  }
+
+  .containerbutt {
+    text-align: center;
+    padding-bottom: 70px;
+
+    .buttFAQ {
+      padding: 18px 58px;
+      background-color: #3f72af;
+      border-radius: 30px;
+      border: 1px solid #3f72af;
+      color: #fff;
+      transition: $tran;
+
+      &:hover {
+        color: #3f72af;
+        background-color: #fff;
+        box-shadow: 0 8px 20px #3f71af9a;
+
+      }
+    }
+  }
+}
+
+// End FAQ_section
+.Map_Section {
+  position: relative;
+  iframe {
+    display: block;
+    width: 100% !important;
+    height: 570px;
+  }
+  .contact {
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 60px 95px 60px 30px;
+    position: absolute;
+    top: 72px;
+    left: 252px;
+    z-index: 0;
+    h1 {
+      font-size: 26px;
+      padding-bottom: 50px;
+    }
+    .info {
+      display: flex;
+      flex-direction: column;
+      justify-content: start;
+      gap: 30px;
+      .in {
+        &:nth-child(3) {
+        padding-bottom: 20px;
+      }
+        h5 {
+          font-size: 15px;
+          margin: 0;
+        }
+        a {
+          text-decoration: none;
+          color: #000;
+        }
+      }
+      
+    }
+  }
+  @media (min-width:320px) and (max-width:768px) {
+    .contact {
+      padding: 45px 65px 45px 20px;
+      top: 72px;
+      left: 100px;
+    }
+  }
+}
+footer {
+  padding: 72px 56px 0px 56px;
+  background-color: #112d4e;
+  .allfootcont {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 30px;
+    .footcont {
+      flex: 1;
+      img {
+        object-fit: cover !important;
+        width: 199px;
+        height: 51px;
+      }
+      p {
+        padding: 30px 0px 0px 0px;
+        font-size: 15px;
+        color: #fff;
+      }
+    }
+    .ul {
+      list-style-type: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 15px;
+      ul {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: start;
+      align-items: center;
+      gap: 15px;
+      li {
+        a {
+          font-size: 15px;
+          text-decoration: none;
+          color: #fff;
+        }
+        &:nth-child(1) {
+          a {
+            font-weight: bold;
+            padding-bottom: 30px;
+          }
+        }
+        .group_icons {
+          display: flex;
+          gap: 15px;
+          a {
+            font-size: 15px;
+            border: 3px solid #fff;
+            padding: 10px 13px;
+            border-radius: 50%;
+            color: #fff;
+            transition: $tran;
+            &:hover {
+              background-color: #fff;
+              color: rgb(24, 119, 242);
+            }
+          }
+        }
+      }
+    }
+    }
+  }
+  @media (min-width:320px) and (max-width:999px){
+    .allfootcont {
+      flex-direction: column;
+      .ul {
+        flex: 1;
+        flex-wrap: wrap;
+        ul {
+          flex: 1;
+        }
+
+        
+      }
+    }
+  }
+}
+
+/* =============================================================================
+   إضافات وإصلاحات (مضافة في آخر الملف، وكودك الأصلي فوقها زي ما هو)
+   ============================================================================= */
+
+/* ---------- لوجوهات الشركاء: عرضها ثابت فكانت بتعمل سكرول جانبي على الموبايل ---------- */
+.OPaertmers_sec ul li a img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 575px) {
+  .OPaertmers_sec {
+    padding: 0px 24px;
+  }
+
+  .OPaertmers_sec ul {
+    padding-left: 0;
+    gap: 30px;
+  }
+}
+
+/* ---------- "How it works": الفقرة عرضها 350 × 3 أكبر من المساحة بين 1200 و1400 ---------- */
+@media (min-width: 1200px) and (max-width: 1400px) {
+  .Work_sec .contW ul li a div p {
+    width: auto;
+    max-width: 350px;
+  }
+}
+
+/* ---------- قايمة Resources على اللمس (الـ hover مبيشتغلش دايمًا على الموبايل) ---------- */
+header .header_sec #lis_nav > li:nth-child(2).dd_open .ico_one {
+  transform: rotate(180deg);
+  color: #3f72af;
+}
+
+header .header_sec #lis_nav > li:nth-child(2).dd_open .list_bot {
+  border-radius: 7px;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* ---------- رسالة التنبيه للفورم واللينكات اللي ملهاش صفحة ---------- */
+.demo_toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  z-index: 3000;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 10px 18px;
+  background-color: #112d4e;
+  border-left: 4px solid #3f72af;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 12px);
+  transition: all 0.4s ease;
+}
+
+.demo_toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- كارت Contact فوق الخريطة: left ثابت 100 كان بيخرجه بره الشاشة على 320 ---------- */
+@media (max-width: 389px) {
+  .Map_Section .contact {
+    left: 16px;
+    padding-right: 30px;
+  }
+
+  /* عنوان كارت السعر: padding 130 يمين وشمال كان أعرض من الشاشة بـ 2px على 320 */
+  .pric_sec .allprices .sonprice h1 {
+    padding-left: 110px;
+    padding-right: 110px;
+  }
+}
+
+/* ---------- الخطوط زي التصميم: Playfair Display للعناوين وRoboto للنص (Segoe UI مش موجود على Mac ولا الموبايل) ---------- */
+body,
+html {
+  font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.wel_secp1 h1,
+.headingF h1,
+.headingW h1,
+.headingP h1,
+.headingOP h1,
+.headingCS h1,
+.headingFAQ h1,
+.Features_sec .list1 h2,
+.Work_sec .contW ul li a div h6 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+}
+
+/* العناوين الفرعية تحت عناوين السكاشن: حروف كبيرة وصغيرة زي التصميم */
+.headingF p,
+.headingW p,
+.headingP p,
+.headingOP p,
+.headingCS p,
+.headingFAQ p {
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+/* =============================================================================
+   مطابقة التصميم (PSD عرض 1280): المقاسات والمسافات والألوان على الشاشات الكبيرة
+   الموبايل والتابلت متروكين لكودك الأصلي زي ما هو
+   ============================================================================= */
+@media (min-width: 1201px) {
+
+  /* ---------- الهيدر: ارتفاعه 100 ---------- */
+  header {
+    padding: 26px 56px 23px;
+  }
+
+  header .header_sec #lis_nav > li:nth-child(3) a {
+    padding: 13px 25px;
+  }
+
+  /* ---------- الهيرو ---------- */
+  .wel_sec {
+    gap: 0;
+  }
+
+  .wel_sec .wel_secp1 {
+    padding: 72px 0 0 92px;
+  }
+
+  .wel_sec .wel_secp2 {
+    flex: 0 1 725px;
+    min-width: 0;
+  }
+
+  .wel_sec .wel_secp2 img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .wel_sec .wel_secp1 h1 {
+    max-width: 340px;
+    margin-bottom: 0;
+    font-size: 52px;
+    line-height: 72px;
+    color: #1a1a1a;
+  }
+
+  .wel_sec .wel_secp1 p {
+    margin: 17px 0 0;
+    padding: 0;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 30px;
+    color: #111;
+  }
+
+  .wel_sec .wel_secp1 form .one {
+    margin-top: 65px;
+    width: 370px;
+  }
+
+  .wel_sec .wel_secp1 form .tow {
+    margin-top: 30px;
+    width: 370px;
+  }
+
+  .wel_sec .wel_secp1 form input {
+    height: 50px;
+    padding: 0 20px;
+    font-size: 16px;
+    color: #555;
+  }
+
+  .wel_sec .wel_secp1 form .tow input {
+    width: 170px;
+  }
+
+  .wel_sec .wel_secp1 form .tow button {
+    width: 170px;
+    height: 50px;
+    padding: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  /* ---------- عناوين السكاشن: خط رفيع تحت العنوان، وبعده العنوان الفرعي ---------- */
+  .Features_sec .headingF h1 {
+    margin-bottom: 0;
+  }
+
+  .Features_sec .headingF h1 .line {
+    width: 40px;
+    height: 1px;
+    margin: 8px auto 0;
+  }
+
+  .Features_sec .headingF h1:hover .line {
+    width: 100%;
+  }
+
+  .Features_sec .headingF p {
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .Work_sec .headingW h1 {
+    margin-bottom: 0;
+  }
+
+  .Work_sec .headingW h1 .line {
+    width: 40px;
+    height: 1px;
+    margin: 8px auto 0;
+  }
+
+  .Work_sec .headingW h1:hover .line {
+    width: 100%;
+  }
+
+  .Work_sec .headingW p {
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .pric_sec .headingP h1 {
+    margin-bottom: 0;
+  }
+
+  .pric_sec .headingP h1 .line {
+    width: 40px;
+    height: 1px;
+    margin: 8px auto 0;
+  }
+
+  .pric_sec .headingP h1:hover .line {
+    width: 100%;
+  }
+
+  .pric_sec .headingP p {
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .OPaertmers_sec .headingOP h1 {
+    margin-bottom: 0;
+  }
+
+  .OPaertmers_sec .headingOP h1 .line {
+    width: 40px;
+    height: 1px;
+    margin: 8px auto 0;
+  }
+
+  .OPaertmers_sec .headingOP h1:hover .line {
+    width: 100%;
+  }
+
+  .OPaertmers_sec .headingOP p {
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .cards_sec .headingCS h1 {
+    margin-bottom: 0;
+  }
+
+  .cards_sec .headingCS h1 .line {
+    width: 40px;
+    height: 1px;
+    margin: 8px auto 0;
+  }
+
+  .cards_sec .headingCS h1:hover .line {
+    width: 100%;
+  }
+
+  .cards_sec .headingCS p {
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .FAQ .headingFAQ h1 {
+    margin-bottom: 0;
+  }
+
+  .FAQ .headingFAQ h1 .line {
+    width: 40px;
+    height: 1px;
+    margin: 8px auto 0;
+  }
+
+  .FAQ .headingFAQ h1:hover .line {
+    width: 100%;
+  }
+
+  .FAQ .headingFAQ p {
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  /* ---------- Features ---------- */
+  .Features_sec {
+    padding: 68px 55px 100px;
+  }
+
+  .Features_sec .headingF {
+    padding-bottom: 56px;
+  }
+
+  .Features_sec .contF {
+    padding: 31px 0 24px;
+    gap: 0;
+    justify-content: space-around;
+    align-items: flex-start;
+  }
+
+  .Features_sec .contF .list1 {
+    width: 290px;
+  }
+
+  .Features_sec .contF .list1 h2 {
+    padding: 22px 0 13px;
+    font-size: 30px;
+    line-height: 36px;
+    color: #111;
+  }
+
+  .Features_sec .contF .list1 p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 24px;
+    color: #222;
+  }
+
+  /* ---------- How it works: 3 أعمدة متساوية 400 والنص ناحية الشمال ---------- */
+  .Work_sec {
+    padding: 63px 56px 62px;
+  }
+
+  .Work_sec .headingW {
+    padding-bottom: 55px;
+  }
+
+  .Work_sec .contW ul {
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .Work_sec .contW ul li {
+    flex: 0 1 400px;
+    min-width: 0;
+  }
+
+  .Work_sec .contW ul li a div {
+    text-align: left;
+  }
+
+  .Work_sec .contW ul li a div h6 {
+    margin: 0 0 19px;
+    font-size: 24px;
+    line-height: 29px;
+    color: #222;
+  }
+
+  .Work_sec .contW ul li a div p {
+    width: auto;
+    max-width: 330px;
+    margin: 0;
+    font-size: 16px;
+    line-height: 29px;
+    color: #222;
+  }
+
+  /* ---------- Call to action: صندوق 756 × 392 ---------- */
+  .call_sec {
+    padding: 101px calc(50% - 378px);
+  }
+
+  .call_sec .bg_img {
+    padding: 64px 108px 70px;
+  }
+
+  .call_sec .bg_img .content h1 {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 48px;
+  }
+
+  .call_sec .bg_img .content p {
+    margin: 0;
+    padding: 25px 0 39px;
+    font-size: 16px;
+    line-height: 32px;
+  }
+
+  .call_sec .bg_img .content a {
+    display: inline-block;
+    width: 200px;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 50px;
+  }
+
+  /* ---------- فورم المقارنة: ارتفاع 222 وثلاث خانات 270 ---------- */
+  .Form_sec form {
+    padding: 64px 0 71px;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+  }
+
+  .Form_sec form .in1 h6 {
+    margin: 0 0 15px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+  }
+
+  .Form_sec form .in1 input,
+  .Form_sec form .in1 select {
+    width: 270px;
+    height: 48px;
+    padding: 0 20px;
+    font-size: 15px;
+    background-color: #f8f6f6;
+  }
+
+  .Form_sec form .in1 select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23999' stroke-width='1.4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 18px center;
+  }
+
+  .Form_sec form .in2 {
+    padding: 39px 0 0;
+  }
+
+  .Form_sec form .in2 pre {
+    display: none;
+  }
+
+  .Form_sec form .in2 button {
+    width: 270px;
+    height: 48px;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* ---------- Price: كارتين 370 بينهم 30 ---------- */
+  .pric_sec {
+    padding: 92px 0 81px;
+  }
+
+  .pric_sec .headingP {
+    padding-bottom: 26px;
+  }
+
+  .pric_sec .allprices {
+    justify-content: center;
+    gap: 30px;
+    padding: 40px 0;
+  }
+
+  .pric_sec .allprices .sonprice {
+    width: 370px;
+    border-radius: 8px;
+  }
+
+  .pric_sec .allprices .sonprice h1 {
+    margin: 0;
+    padding: 12px 0;
+    font-size: 28px;
+    font-weight: 500;
+  }
+
+  .pric_sec .allprices .sonprice span {
+    display: block;
+    margin: 0 29px 39px;
+    padding: 56px 0 47px;
+    border-bottom-width: 1px;
+    font-size: 16px;
+  }
+
+  .pric_sec .allprices .sonprice span sub {
+    font-size: 16px;
+    vertical-align: baseline;
+  }
+
+  .pric_sec .allprices .sonprice span sub a {
+    font-size: 40px;
+  }
+
+  .pric_sec .allprices .sonprice ul {
+    margin: 0;
+    gap: 16px;
+  }
+
+  .pric_sec .allprices .sonprice ul li {
+    line-height: 24px;
+  }
+
+  .pric_sec .allprices .sonprice ul li a {
+    display: block;
+    font-size: 14px;
+    line-height: 24px;
+    color: #222;
+  }
+
+  .pric_sec .allprices .sonprice ul li:nth-child(5) {
+    padding-bottom: 76px;
+  }
+
+  .pric_sec .allprices .sonprice .bout {
+    left: calc(50% - 100px);
+    bottom: -25px;
+    width: 200px;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 48px;
+    text-align: center;
+  }
+
+  /* ---------- Partners: خلفية رمادي فاتح زي التصميم ---------- */
+  .OPaertmers_sec {
+    padding: 63px 125px 86px;
+    background-color: #f9f7f7;
+  }
+
+  .OPaertmers_sec .headingOP {
+    padding-bottom: 59px;
+  }
+
+  .OPaertmers_sec ul {
+    padding: 0;
+    margin: 0;
+    gap: 20px;
+  }
+
+  /* ---------- Review ---------- */
+  .cards_sec .headingCS {
+    padding: 94px 0 46px;
+  }
+
+  .cards_sec .custom-carousel-section .carousel-viewport {
+    padding-bottom: 79px;
+  }
+
+  .cards_sec .custom-carousel-section .carousel-track {
+    gap: 30px;
+    padding: 20px 12.1vw;
+  }
+
+  .cards_sec .custom-carousel-section .testimonial-card {
+    flex: 0 0 min(36.8vw, 600px);
+    padding: 32px 30px 36px;
+  }
+
+  .cards_sec .custom-carousel-section .testimonial-card .quote-mark {
+    font-size: 4.6rem;
+    opacity: 0.3;
+    color: #3f72af;
+  }
+
+  .cards_sec .custom-carousel-section .testimonial-card .quote-text {
+    margin-bottom: 21px;
+    font-weight: 500;
+    line-height: 26px;
+    color: #222;
+  }
+
+  .cards_sec .custom-carousel-section .testimonial-card .author-name {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    letter-spacing: 0;
+  }
+
+  /* ---------- FAQ ---------- */
+  .FAQ {
+    padding: 0 56px;
+  }
+
+  .FAQ .headingFAQ {
+    padding: 66px 0 48px;
+  }
+
+  .FAQ .FAQcontent {
+    gap: 32px;
+    padding-bottom: 44px;
+  }
+
+  .FAQ .FAQcontent .FAQcontentp {
+    gap: 40px;
+  }
+
+  .FAQ .FAQcontent .FAQcontentp .content h1 {
+    margin: 0;
+    padding-bottom: 10px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 22px;
+  }
+
+  .FAQ .FAQcontent .FAQcontentp .content p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 24px;
+    color: #222;
+  }
+
+  .FAQ .containerbutt .buttFAQ {
+    display: inline-block;
+    width: 200px;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 48px;
+  }
+
+  /* ---------- الخريطة وكارت Contact ---------- */
+  .Map_Section iframe {
+    height: 500px;
+  }
+
+  .Map_Section .contact {
+    width: 271px;
+    padding: 54px 20px 57px 31px;
+  }
+
+  .Map_Section .contact h1 {
+    margin: 0;
+    padding-bottom: 40px;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 29px;
+  }
+
+  .Map_Section .contact .info {
+    gap: 20px;
+  }
+
+  .Map_Section .contact .info .in:nth-child(3) {
+    padding-bottom: 0;
+  }
+
+  .Map_Section .contact .info .in h5 {
+    margin: 0 0 3px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+  }
+
+  .Map_Section .contact .info .in a {
+    display: block;
+    font-size: 14px;
+    line-height: 21px;
+    color: #222;
+  }
+
+  /* ---------- الفوتر ---------- */
+  footer {
+    padding: 66px 56px 0;
+  }
+
+  footer .allfootcont {
+    gap: 0;
+    min-height: 234px;
+  }
+
+  footer .allfootcont .footcont {
+    flex: 0 1 370px;
+  }
+
+  footer .allfootcont .footcont p {
+    margin: 0;
+    padding-top: 29px;
+    font-size: 14px;
+    line-height: 22.4px;
+  }
+
+  footer .allfootcont .ul {
+    flex: 0 1 722px;
+    min-width: 0;
+  }
+
+  footer .allfootcont .ul ul {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  footer .allfootcont .ul ul li a {
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  footer .allfootcont .ul ul li:nth-child(1) a {
+    display: block;
+    margin-bottom: 12px;
+    padding-bottom: 0;
+    font-size: 16px;
+  }
+
+  footer .allfootcont .ul ul li .group_icons {
+    gap: 12px;
+  }
+
+  footer .allfootcont .ul ul li .group_icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-width: 2px;
+    font-size: 14px;
+  }
+
+  footer .foot_bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+  }
+
+  footer .foot_bottom p {
+    margin: 0;
+    padding: 26px 0 29px;
+    font-size: 14px;
+    line-height: 21px;
+    text-align: center;
+    color: #fff;
+  }
+}
